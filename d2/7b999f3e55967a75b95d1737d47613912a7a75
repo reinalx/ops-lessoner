@@ -1,0 +1,55 @@
+.claude/agents/lessoner-spec-writer.md
+  s_01db4ebd2642cd::t_6e9c1e512dba3c 1-57
+.claude/commands/opsx/apply.md
+  s_01db4ebd2642cd::t_0e7999539d3091 1-202
+.claude/commands/opsx/archive.md
+  s_01db4ebd2642cd::t_c4a026aff231bd 1-264
+.claude/commands/opsx/explore.md
+  s_01db4ebd2642cd::t_fe0cbd2b0506fd 1-239
+.claude/commands/opsx/propose.md
+  s_01db4ebd2642cd::t_bfda07cca3df8c 1-170
+.claude/commands/opsx/sync.md
+  s_01db4ebd2642cd::t_f3bd1388a04ed5 1-286
+.claude/commands/opsx/update.md
+  s_01db4ebd2642cd::t_0f5090b487bace 1-105
+.claude/settings.json
+  s_01db4ebd2642cd::t_85bc4d93761762 1-27
+.claude/skills/arrancar-ready/SKILL.md
+  s_01db4ebd2642cd::t_df57079820cfe7 1-59
+.claude/skills/especificar-epica/SKILL.md
+  s_01db4ebd2642cd::t_6c205b87cdf673 1-50
+.claude/skills/openspec-apply-change/SKILL.md
+  s_01db4ebd2642cd::t_446fa3a68e508d 1-206
+.claude/skills/openspec-archive-change/SKILL.md
+  s_01db4ebd2642cd::t_77c4dd0091b9c7 1-221
+.claude/skills/openspec-explore/SKILL.md
+  s_01db4ebd2642cd::t_6ef4937136bd44 1-354
+.claude/skills/openspec-propose/SKILL.md
+  s_01db4ebd2642cd::t_6e5c93548ebf1a 1-174
+.claude/skills/openspec-sync-specs/SKILL.md
+  s_01db4ebd2642cd::t_4db3578a0be81c 1-290
+.claude/skills/openspec-update-change/SKILL.md
+  s_01db4ebd2642cd::t_83d0ce2143648d 1-109
+.claude/agents/lessoner-worker.md
+  s_01db4ebd2642cd::t_30f18ff298eb4f 1-38
+.claude/hooks/guard-trunk.py
+  s_01db4ebd2642cd::t_153a9d3d53453c 1-119
+CLAUDE.md
+  s_01db4ebd2642cd::t_384b7ebe0e396b 1-44
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "d27b999f3e55967a75b95d1737d47613912a7a75",
+  "prompts": {},
+  "sessions": {
+    "s_01db4ebd2642cd": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "e5eca8b8-b720-4781-9db8-d5c60173efd6",
+        "model": "unknown"
+      },
+      "human_author": "reinalx <a.reicid345@gmail.com>"
+    }
+  }
+}
