@@ -1,0 +1,44 @@
+# Lessoner — operaciones (`ops-lessoner`)
+
+Lessoner es una app personal para aprender inglés a partir de los errores. Este repo es la raíz del producto:
+contiene la configuración común de Claude Code (skills, agentes, comandos y hooks) y, más adelante, lo transversal
+como los despliegues. El código vive en dos repos independientes, clonados dentro e ignorados por git:
+
+| Carpeta | Repo | Contenido |
+|---|---|---|
+| `mic-lessoner/` | `reinalx/mic-lessoner` | Backend, épicas, historias, diseño e issues `[BE]`, `[Diseño]` e `[Infra]`. |
+| `spa-lessoner/` | `reinalx/spa-lessoner` | SPA e issues `[FE]`. |
+
+Si falta alguno, `scripts/bootstrap.sh` los clona.
+
+## Reglas para Claude
+
+- Las reglas de cada repo están en su `CLAUDE.md` y su `CONTRIBUTING.md`, y mandan cuando trabajas en él. El flujo
+  común (backlog, estados del tablero, ramas, PRs apiladas) está en el `CONTRIBUTING.md` de `mic-lessoner`.
+- **Nunca mergees una PR ni escribas en `main`**, en ningún repo. El hook `.claude/hooks/guard-trunk.py` lo
+  bloquea, también con `git -C <repo>` y `cd <repo> && …`; no intentes esquivarlo.
+- **Cada cambio va en el repo al que pertenece**: rama, commits y PR en ese repo, nunca en `ops-lessoner`. Usa
+  `git -C <repo>` o `cd <repo>`, y comprueba antes de cada commit en qué repo estás.
+- Los cambios de `ops-lessoner` siguen el mismo flujo: rama `<tipo>/<nº>-<slug>` y PR. La issue vive en
+  `mic-lessoner` y se enlaza como `reinalx/mic-lessoner#<nº>`.
+
+## Trabajo en paralelo
+
+Las sesiones que orquestan agentes se abren en esta carpeta: Claude Code solo carga las skills y los agentes de
+`.claude/` si la sesión empieza aquí, no dentro de un repo de código.
+
+Dos pasos, cada uno solo cuando el usuario lo pida explícitamente:
+
+1. `/especificar-epica <nº>`: agentes `lessoner-spec-writer`, uno por historia, proponen con OpenSpec las subtareas
+   y publican cada propuesta en su issue. El usuario aprueba pasándolas a `Ready`.
+2. `/arrancar-ready`: las issues en `Ready` se reparten entre agentes `lessoner-worker`. Cada uno crea su worktree
+   en `<repo>/.claude/worktrees/<rama>`, se orienta con OpenLore y parte de la propuesta aprobada.
+
+Que haya issues en `To refinement` o en `Ready` no es motivo para lanzarlas.
+
+## OpenSpec y OpenLore
+
+- Las skills y comandos de OpenSpec (`/opsx:*`) están aquí una sola vez, pero cada repo tiene su `openspec/`: ejecuta
+  `openspec` desde dentro del repo o del worktree. `openspec update` regenera sus skills en el repo donde se
+  ejecute; si lo haces, actualiza las de aquí y no las versiones en los repos de código.
+- OpenLore indexa cada repo por separado: `openlore orient --json "<tarea>"` desde la copia principal del repo.
