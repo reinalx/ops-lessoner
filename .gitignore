@@ -1,0 +1,16 @@
+# ---- Repos de código (se clonan con scripts/bootstrap.sh) ----
+/mic-lessoner/
+/spa-lessoner/
+/lib-lessoner/
+
+# ---- Claude Code ----
+.claude/settings.local.json
+.claude/worktrees/
+
+# ---- OpenLore (conexión local, con rutas de cada máquina) ----
+.openlore/
+.mcp.json
+
+# ---- OS ----
+.DS_Store
+Thumbs.db
