@@ -1,17 +1,21 @@
 ---
 name: especificar-epica
-description: Refina una épica de Lessoner antes de pasar sus tareas a Ready - recorre sus historias una a una con una entrevista funcional al usuario (él explica qué quiere, Claude propone y pregunta hasta acordarlo) y, con cada historia acordada, lanza un agente lessoner-spec-writer que propone con OpenSpec sus subtareas [BE] y [FE] y las publica en las issues para que el usuario las apruebe. Úsala solo cuando el usuario lo pida («especifica la épica #8», /especificar-epica 8).
+description: Refina una épica de Lessoner antes de pasar sus tareas a Ready - recorre sus historias una a una con una entrevista funcional al usuario (él explica qué quiere, Claude propone y pregunta hasta acordarlo), después diseña con él pantalla a pantalla en Claude Design partiendo de los diseños anteriores y, con cada historia acordada y diseñada, lanza un agente lessoner-spec-writer que propone con OpenSpec sus subtareas [BE] y [FE] y las publica en las issues para que el usuario las apruebe. Úsala solo cuando el usuario lo pida («especifica la épica #8», /especificar-epica 8).
 ---
 
 # Especificar una épica
 
-Paso previo a `/arrancar-ready`. Cada historia de la épica pasa por dos fases:
+Paso previo a `/arrancar-ready`. Cada historia de la épica pasa por tres fases:
 
 1. **Entrevista funcional**, en esta sesión y con el usuario: él explica qué quiere, tú propones y preguntas hasta
-   que la propuesta funcional está acordada. Las historias se entrevistan **una a una**.
-2. **Especificación técnica**, en segundo plano: un agente `lessoner-spec-writer` convierte la propuesta acordada en
-   propuestas de OpenSpec para las subtareas `[BE]` y `[FE]` y las publica en sus issues. Mientras trabaja, tú sigues
-   con la entrevista de la historia siguiente.
+   que la propuesta funcional está acordada.
+2. **Diseño incremental**, también con el usuario: propuesta de pantallas y, después, una pantalla cada vez en Claude
+   Design, partiendo de los diseños anteriores, hasta que la aprueba. El código depende del diseño, así que va antes.
+3. **Especificación técnica**, en segundo plano: un agente `lessoner-spec-writer` convierte la propuesta acordada y
+   el diseño en propuestas de OpenSpec para las subtareas `[BE]` y `[FE]` y las publica en sus issues. Mientras
+   trabaja, tú sigues con la historia siguiente.
+
+Las fases 1 y 2 se hacen **una historia cada vez**.
 
 Aquí no se escribe código ni se mueve ninguna tarjeta. El usuario aprueba cada subtarea pasándola a `Ready`.
 
@@ -36,7 +40,7 @@ gh api repos/<owner>/<repo>/issues/<nº>/comments \
 
 ## 2. Haz el plan
 
-- Entran las historias con subtareas `[BE]` o `[FE]` en `To refinement`. Las que ya tienen propuesta solo se rehacen
+- Entran las historias con subtareas `[Diseño]`, `[BE]` o `[FE]` en `To refinement`. Las que ya tienen propuesta solo se rehacen
   si el usuario ha comentado cambios después de ella.
 - **Orden**: primero las historias de las que dependen otras (*blocked by*), para que la entrevista y la propuesta
   de la dependiente puedan apoyarse en lo ya acordado.
@@ -105,26 +109,33 @@ Si lo acordado añade o cambia criterios de aceptación, enseña al usuario el t
 lo aprueba, edita el cuerpo de la historia (`gh api -X PATCH repos/reinalx/mic-lessoner/issues/<nº> -F
 body=@<fichero>`). La historia sigue siendo solo funcional (ver CONTRIBUTING).
 
-### 3.5 Lanza su especificación técnica y sigue
+## 4. Diseño incremental
+
+Con la propuesta funcional publicada, si la historia tiene subtarea `[Diseño]` abierta, lee
+[`diseno.md`](diseno.md) y síguelo: propuesta de pantallas en texto, luego una pantalla cada vez (móvil primero) con
+preguntas de diseño, y al final publicar el enlace y las decisiones. Si no tiene `[Diseño]`, pasa al punto 5.
+
+## 5. Lanza su especificación técnica y sigue
 
 Lanza el agente de esta historia con la herramienta Agent y pasa a la siguiente entrevista sin esperarlo:
 
 - `subagent_type`: `lessoner-spec-writer`
 - `run_in_background`: `true`
 - `prompt`: nº y título de la historia, nº de su épica, las subtareas a especificar con su repo, el enlace al
-  comentario `functional-brief` y, si es una revisión, qué cambios pidió el usuario.
+  comentario `functional-brief`, el enlace al diseño con su página y sus mesas de trabajo (si lo hay) y, si es una
+  revisión, qué cambios pidió el usuario.
 
 Si ya hay 4 en marcha, espera a que termine uno antes de lanzar el siguiente; mientras, sigue entrevistando.
 
-## 4. Atiende lo que devuelven los agentes
+## 6. Atiende lo que devuelven los agentes
 
 Cada agente avisa al terminar. Si devuelve **dudas funcionales** (algo que la propuesta acordada no resuelve y
-cambia el comportamiento), pregúntaselas al usuario en cuanto acabe la entrevista en curso, actualiza el comentario
+cambia el comportamiento), pregúntaselas al usuario en cuanto acabe la entrevista o la pantalla en curso, actualiza el comentario
 `functional-brief` con una versión nueva (la última es la vigente) y relanza el agente de esa historia.
 
-## 5. Cierra
+## 7. Cierra
 
-Resume en una tabla: historia, enlace a su propuesta funcional, subtareas con el enlace a su propuesta de OpenSpec y
+Resume en una tabla: historia, enlace a su propuesta funcional, enlace a su diseño, subtareas con el enlace a su propuesta de OpenSpec y
 lo que haya quedado pendiente y por qué.
 
 Recuerda al usuario el siguiente paso: revisar las propuestas técnicas, comentar si quiere cambios (vuelve a lanzar
