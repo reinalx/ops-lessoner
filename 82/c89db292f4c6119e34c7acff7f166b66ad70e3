@@ -1,0 +1,25 @@
+.claude/agents/lessoner-spec-writer.md
+  s_01db4ebd2642cd::t_394637adce0467 14,19
+.claude/skills/especificar-epica/SKILL.md
+  s_01db4ebd2642cd::t_c7455308f0de9b 3,8,11-18,43,112-118,125-126,130,133,136,138
+CLAUDE.md
+  s_01db4ebd2642cd::t_7b2821f1e10b84 33-35
+.claude/skills/especificar-epica/diseno.md
+  s_01db4ebd2642cd::t_0c8e7dbe9e6da4 1-65
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "82c89db292f4c6119e34c7acff7f166b66ad70e3",
+  "prompts": {},
+  "sessions": {
+    "s_01db4ebd2642cd": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "e5eca8b8-b720-4781-9db8-d5c60173efd6",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "reinalx <a.reicid345@gmail.com>"
+    }
+  }
+}
