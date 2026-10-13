@@ -1,11 +1,19 @@
 ---
 name: especificar-epica
-description: Refina una épica de Lessoner con OpenSpec antes de pasar sus tareas a Ready - lanza un agente lessoner-spec-writer por historia para proponer las especificaciones de sus subtareas [BE] y [FE] y publicarlas en las issues para que el usuario las apruebe. Úsala solo cuando el usuario lo pida («especifica la épica #8», /especificar-epica 8).
+description: Refina una épica de Lessoner antes de pasar sus tareas a Ready - recorre sus historias una a una con una entrevista funcional al usuario (él explica qué quiere, Claude propone y pregunta hasta acordarlo) y, con cada historia acordada, lanza un agente lessoner-spec-writer que propone con OpenSpec sus subtareas [BE] y [FE] y las publica en las issues para que el usuario las apruebe. Úsala solo cuando el usuario lo pida («especifica la épica #8», /especificar-epica 8).
 ---
 
 # Especificar una épica
 
-Paso previo a `/arrancar-ready`. A partir de una épica, cada historia en `To refinement` recibe en sus subtareas `[BE]` y `[FE]` una propuesta de OpenSpec, publicada como comentario. El usuario las revisa: pide cambios comentando o las aprueba pasando la subtarea a `Ready`. Aquí no se escribe código ni se mueve ninguna tarjeta.
+Paso previo a `/arrancar-ready`. Cada historia de la épica pasa por dos fases:
+
+1. **Entrevista funcional**, en esta sesión y con el usuario: él explica qué quiere, tú propones y preguntas hasta
+   que la propuesta funcional está acordada. Las historias se entrevistan **una a una**.
+2. **Especificación técnica**, en segundo plano: un agente `lessoner-spec-writer` convierte la propuesta acordada en
+   propuestas de OpenSpec para las subtareas `[BE]` y `[FE]` y las publica en sus issues. Mientras trabaja, tú sigues
+   con la entrevista de la historia siguiente.
+
+Aquí no se escribe código ni se mueve ninguna tarjeta. El usuario aprueba cada subtarea pasándola a `Ready`.
 
 ## 1. Lee la épica
 
@@ -16,35 +24,108 @@ gh api repos/reinalx/mic-lessoner/issues/<épica>/sub_issues \
   --jq '.[] | select(.state == "open") | {number, title, labels: [.labels[].name]}'
 ```
 
-Para cada historia (`user-story`): sus subtareas (`.../issues/<historia>/sub_issues`), el `Status` de cada una en el Project y si ya tienen comentario de propuesta:
+Para cada historia (`user-story`): su cuerpo, sus subtareas (`.../issues/<historia>/sub_issues`), el `Status` de cada
+una en el Project, sus dependencias *blocked by* y si ya tiene propuesta funcional o técnica:
 
 ```bash
 gh project item-list 4 --owner reinalx --limit 300 --format json \
   --jq '.items[] | select(.content.type == "Issue") | {repo: .content.repository, number: .content.number, status}'
-gh api repos/<owner>/<repo>/issues/<nº>/comments --jq '[.[] | select(.body | startswith("<!-- openspec-proposal"))] | length'
+gh api repos/<owner>/<repo>/issues/<nº>/comments \
+  --jq '[.[] | select(.body | startswith("<!-- functional-brief") or startswith("<!-- openspec-proposal"))] | map(.body[0:40])'
 ```
 
 ## 2. Haz el plan
 
-- **Una historia, un agente**: así la propuesta `[BE]` y la `[FE]` comparten el mismo contrato de API.
-- Se especifican las subtareas `[BE]` y `[FE]` en `To refinement`. Las que ya tienen propuesta solo se rehacen si el usuario ha comentado cambios después de ella.
-- Historias cuyas dependencias *blocked by* aún no están especificadas: van en una tanda posterior, para que su propuesta pueda apoyarse en la de la dependencia.
-- Como mucho **4 agentes a la vez**.
+- Entran las historias con subtareas `[BE]` o `[FE]` en `To refinement`. Las que ya tienen propuesta solo se rehacen
+  si el usuario ha comentado cambios después de ella.
+- **Orden**: primero las historias de las que dependen otras (*blocked by*), para que la entrevista y la propuesta
+  de la dependiente puedan apoyarse en lo ya acordado.
+- Como mucho **4 agentes `lessoner-spec-writer` a la vez**.
 
-Presenta el plan en una tabla: historia, subtareas que se especifican, tanda y lo que queda fuera y por qué. **Espera la confirmación del usuario.**
+Presenta el plan en una tabla: orden, historia, subtareas que se especificarán y lo que queda fuera y por qué.
+**Espera la confirmación del usuario.**
 
-## 3. Lanza los agentes
+## 3. Entrevista funcional, historia a historia
 
-Por cada historia de la tanda, una llamada a la herramienta Agent en el mismo mensaje:
+Habla siempre en **lenguaje funcional**: qué ve el usuario, qué puede hacer, qué pasa en cada caso. Nada de
+endpoints, tablas, componentes ni librerías; si una decisión técnica tiene consecuencias visibles, pregúntala por
+sus consecuencias («¿Se puede usar sin conexión durante la clase?»), no por la tecnología.
+
+### 3.1 Presenta la historia y pregunta qué quiere
+
+Resume en pocas líneas la historia (*Como / quiero / para*), sus criterios de aceptación, el diseño si lo tiene y lo
+ya acordado en historias anteriores que le afecte. Después pide al usuario, con una pregunta abierta en texto, que
+explique con sus palabras qué quiere que haga: cómo lo usaría en clase, qué espera ver, qué no debe pasar. **Espera
+su respuesta** antes de proponer nada.
+
+### 3.2 Propón y pregunta
+
+Con su explicación, presenta una **propuesta funcional** breve:
+
+- **Qué hace**: el recorrido del usuario, paso a paso.
+- **Reglas**: validaciones, límites, valores por defecto, orden, quién ve qué.
+- **Casos límite**: vacío, error, repetición, sin conexión, deshacer.
+- **Fuera de alcance**: lo que no hará esta historia.
+
+Acompáñala de **preguntas funcionales** sobre lo que no está claro o tiene alternativas razonables. Usa
+`AskUserQuestion` para las cerradas (como mucho 4 por ronda, con opciones concretas y la recomendada primera,
+marcada «(Recomendado)») y texto para las abiertas. Pregunta lo que cambie el comportamiento; lo que tenga una
+respuesta obvia, decídelo tú y dilo en la propuesta.
+
+### 3.3 Itera hasta acordarla
+
+Incorpora las respuestas, vuelve a presentar solo lo que cambia y pregunta lo que quede abierto. Repite hasta que el
+usuario la dé por buena. Si quiere saltarse la historia o dejarla para después, anótalo y pasa a la siguiente.
+
+### 3.4 Publica lo acordado
+
+Publica la propuesta funcional como comentario en la historia
+(`gh issue comment <nº> -R reinalx/mic-lessoner --body-file <fichero>`), con este formato exacto:
+
+```markdown
+<!-- functional-brief: <nº> -->
+## Propuesta funcional acordada
+
+**Qué hace:** …
+
+**Reglas:** …
+
+**Casos límite:** …
+
+**Fuera de alcance:** …
+
+<details><summary>Decisiones de la entrevista</summary>
+
+- Pregunta → respuesta del usuario.
+
+</details>
+```
+
+Si lo acordado añade o cambia criterios de aceptación, enseña al usuario el texto nuevo de los criterios y, solo si
+lo aprueba, edita el cuerpo de la historia (`gh api -X PATCH repos/reinalx/mic-lessoner/issues/<nº> -F
+body=@<fichero>`). La historia sigue siendo solo funcional (ver CONTRIBUTING).
+
+### 3.5 Lanza su especificación técnica y sigue
+
+Lanza el agente de esta historia con la herramienta Agent y pasa a la siguiente entrevista sin esperarlo:
 
 - `subagent_type`: `lessoner-spec-writer`
 - `run_in_background`: `true`
-- `prompt`: nº y título de la historia, nº de su épica, las subtareas a especificar con su repo, y, si es una revisión, qué cambios pidió el usuario.
+- `prompt`: nº y título de la historia, nº de su épica, las subtareas a especificar con su repo, el enlace al
+  comentario `functional-brief` y, si es una revisión, qué cambios pidió el usuario.
 
-Cada agente avisa al terminar. Cuando acabe una tanda, lanza la siguiente.
+Si ya hay 4 en marcha, espera a que termine uno antes de lanzar el siguiente; mientras, sigue entrevistando.
 
-## 4. Cierra
+## 4. Atiende lo que devuelven los agentes
 
-Resume en una tabla: historia, subtareas con el enlace a su propuesta, preguntas abiertas (historias que el agente no pudo proponer y por qué).
+Cada agente avisa al terminar. Si devuelve **dudas funcionales** (algo que la propuesta acordada no resuelve y
+cambia el comportamiento), pregúntaselas al usuario en cuanto acabe la entrevista en curso, actualiza el comentario
+`functional-brief` con una versión nueva (la última es la vigente) y relanza el agente de esa historia.
 
-Recuerda al usuario el siguiente paso: revisar las propuestas, comentar si quiere cambios (vuelve a lanzar esta skill para esa historia) o pasar a `Ready` las aprobadas, y después pedir `/arrancar-ready`.
+## 5. Cierra
+
+Resume en una tabla: historia, enlace a su propuesta funcional, subtareas con el enlace a su propuesta de OpenSpec y
+lo que haya quedado pendiente y por qué.
+
+Recuerda al usuario el siguiente paso: revisar las propuestas técnicas, comentar si quiere cambios (vuelve a lanzar
+esta skill para esa historia) o pasar a `Ready` las aprobadas, y después pedir `/arrancar-ready`.
