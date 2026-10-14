@@ -1,0 +1,23 @@
+.gitignore
+  s_8f1856a197c775::t_c7f5fdef0c1be1 6-8
+Makefile
+  s_8f1856a197c775::t_bd21140559e5aa 1-67
+README.md
+  s_8f1856a197c775::t_bef94892151d15 30-42
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "ef3513fbff12e8a996c838f539a3216995d25ee7",
+  "prompts": {},
+  "sessions": {
+    "s_8f1856a197c775": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "79a80122-ade4-4757-98da-20ae102799b4",
+        "model": "unknown"
+      },
+      "human_author": "reinalx <a.reicid345@gmail.com>"
+    }
+  }
+}
