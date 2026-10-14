@@ -19,7 +19,8 @@ Si falta alguno, `scripts/bootstrap.sh` los clona.
   bloquea, también con `git -C <repo>` y `cd <repo> && …`; no intentes esquivarlo.
 - **Cada cambio va en el repo al que pertenece**: rama, commits y PR en ese repo, nunca en `ops-lessoner`. Usa
   `git -C <repo>` o `cd <repo>`, y comprueba antes de cada commit en qué repo estás.
-- **Issues padre en el tablero**: una historia o épica está en el estado menos avanzado de sus sub-issues y la
+- **Issues padre en el tablero**: una historia o épica sigue a sus sub-issues (todas `Ready` → `Ready`, alguna empezada → `In progress`, todas en revisión → `In review`,
+  todas `Done` → `Done`) y la
   mueve el workflow *Project status* (ver «Estado de las issues padre» en el `CONTRIBUTING.md` de `mic-lessoner`).
   No las muevas a mano. Si mueves una issue a mano porque el usuario te lo pide (p. ej. a `Ready`), lanza después
   `gh workflow run project-status.yml -R reinalx/<repo> -f issue=<nº>` para que su padre la siga.
