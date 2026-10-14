@@ -27,6 +27,19 @@ lessoner/                ← ops-lessoner
 └── spa-lessoner/        ← clonado e ignorado
 ```
 
+## Levantar en local
+
+Hace falta Java 21, Node 22, Docker y `htpasswd`.
+
+```bash
+make setup   # una vez: dependencias, compilación del backend y .env.local (pide la contraseña)
+make dev     # PostgreSQL + backend (:8080) + SPA (:5173); Ctrl-C para los dos
+```
+
+`make` lista el resto de objetivos (`back`, `front`, `db`, `db-stop`, `build-back`). El jar del backend no se
+recompila solo: tras cambiar su código, `make build-back`. `.env.local` guarda el usuario (`lessoner`), el hash
+bcrypt de la contraseña y el `ownerId`; no se versiona, y el `ownerId` no debe cambiarse.
+
 ## Claude Code
 
 Abre aquí las sesiones que coordinan varios repos o lanzan agentes (`/especificar-epica`, `/arrancar-ready`):
