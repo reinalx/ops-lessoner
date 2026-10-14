@@ -3,6 +3,9 @@
 /spa-lessoner/
 /lib-lessoner/
 
+# ---- Entorno local (acceso a la app, ver `make env`) ----
+.env.local
+
 # ---- Claude Code ----
 .claude/settings.local.json
 .claude/worktrees/
