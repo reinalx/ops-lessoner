@@ -52,3 +52,6 @@ Que haya issues en `To refinement` o en `Ready` no es motivo para lanzarlas.
   `openspec` desde dentro del repo o del worktree. `openspec update` regenera sus skills en el repo donde se
   ejecute; si lo haces, actualiza las de aquí y no las versiones en los repos de código.
 - OpenLore indexa cada repo por separado: `openlore orient --json "<tarea>"` desde la copia principal del repo.
+- **Para leer o localizar código usa OpenLore** (`orient`, `search_code`) y abre solo los fragmentos que indique: nada
+  de volcar ficheros enteros con `git show` o `git grep` masivos, que gasta tokens sin necesidad. Si el índice está
+  vacío u obsoleto, dilo y propón `openlore analyze`.

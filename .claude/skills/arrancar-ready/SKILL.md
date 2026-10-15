@@ -42,7 +42,7 @@ Por cada issue de la tanda, una llamada a la herramienta Agent en el mismo mensa
 
 - `subagent_type`: `lessoner-worker`
 - `run_in_background`: `true`
-- `prompt`: repo y nº de issue, título, rama base, la PR sobre la que se apila (si aplica), la ruta absoluta del repo (`$CLAUDE_PROJECT_DIR/mic-lessoner` o `$CLAUDE_PROJECT_DIR/spa-lessoner`, ya resuelta), y el recordatorio de que se oriente con OpenLore y parta de la spec aprobada de OpenSpec.
+- `prompt`: repo y nº de issue, título, rama base, la PR sobre la que se apila (si aplica), la ruta absoluta del repo (`$CLAUDE_PROJECT_DIR/mic-lessoner` o `$CLAUDE_PROJECT_DIR/spa-lessoner`, ya resuelta), y el recordatorio de que se oriente y lea el código con OpenLore (`orient`, `search_code`, sin volcar ficheros enteros) y parta de la spec aprobada de OpenSpec.
 
 Sin `isolation: worktree`: crearía un worktree de `ops-lessoner`, que no contiene el código. Cada agente crea el suyo dentro del repo de su issue.
 
