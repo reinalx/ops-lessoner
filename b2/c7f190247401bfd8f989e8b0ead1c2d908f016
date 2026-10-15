@@ -1,0 +1,25 @@
+.claude/agents/lessoner-worker.md
+  s_48eaf81900e522::t_a65f8065faf48d 22
+.claude/agents/lessoner-spec-writer.md
+  s_48eaf81900e522::t_fc7f8da72651e7 15
+.claude/skills/arrancar-ready/SKILL.md
+  s_48eaf81900e522::t_c01f4a1829c43e 45
+CLAUDE.md
+  s_48eaf81900e522::t_28c0127c5d2b15 50-52
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "b2c7f190247401bfd8f989e8b0ead1c2d908f016",
+  "prompts": {},
+  "sessions": {
+    "s_48eaf81900e522": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "bcae4059-4b5a-449d-a562-5afe16afaf73",
+        "model": "claude-sonnet-5-5"
+      },
+      "human_author": "reinalx <a.reicid345@gmail.com>"
+    }
+  }
+}
