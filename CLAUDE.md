@@ -22,6 +22,8 @@ Si falta alguno, `scripts/bootstrap.sh` los clona.
 - **Issues padre en el tablero**: una historia o épica sigue a sus sub-issues (todas `Ready` → `Ready`, alguna empezada → `In progress`, todas en revisión → `In review`,
   todas `Done` → `Done`) y la
   mueve el workflow *Project status* (ver «Estado de las issues padre» en el `CONTRIBUTING.md` de `mic-lessoner`).
+  El `[Diseño]` no es sub-issue de su historia, sino una issue aparte (label `design`) que bloquea la historia y
+  sus `[BE]` y `[FE]` (*blocked by*): así no cuenta en el estado de la historia.
   No las muevas a mano. Si mueves una issue a mano porque el usuario te lo pide (p. ej. a `Ready`), lanza después
   `gh workflow run project-status.yml -R reinalx/<repo> -f issue=<nº>` para que su padre la siga.
 - Los cambios de `ops-lessoner` siguen el mismo flujo: rama `<tipo>/<nº>-<slug>` y PR. La issue vive en
