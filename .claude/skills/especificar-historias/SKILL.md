@@ -1,11 +1,12 @@
 ---
-name: especificar-epica
-description: Refina una épica de Lessoner antes de pasar sus tareas a Ready - recorre sus historias una a una con una entrevista funcional al usuario (él explica qué quiere, Claude propone y pregunta hasta acordarlo), después diseña con él pantalla a pantalla en Claude Design partiendo de los diseños anteriores y, con cada historia acordada y diseñada, lanza un agente lessoner-spec-writer que propone con OpenSpec sus subtareas [BE] y [FE] y las publica en las issues para que el usuario las apruebe. Úsala solo cuando el usuario lo pida («especifica la épica #8», /especificar-epica 8).
+name: especificar-historias
+description: Refina las historias de usuario de Lessoner que indique el usuario antes de pasarlas a Ready - las recorre una a una con una entrevista funcional al usuario (él explica qué quiere, Claude propone y pregunta hasta acordarlo), después diseña con él pantalla a pantalla en Claude Design partiendo de los diseños anteriores y, con cada historia acordada y diseñada, lanza un agente lessoner-spec-writer que propone con OpenSpec sus subtareas [BE] y [FE] y las publica en las issues; al final deja en Ready las que el usuario apruebe. Úsala solo cuando el usuario lo pida («especifica las historias #9 y #13», /especificar-historias 9 13).
 ---
 
-# Especificar una épica
+# Especificar historias de usuario
 
-Paso previo a `/arrancar-ready`. Cada historia de la épica pasa por tres fases:
+Paso previo a `/arrancar-ready`. El usuario indica las historias que quiere especificar, y cada una pasa por tres
+fases:
 
 1. **Entrevista funcional**, en esta sesión y con el usuario: él explica qué quiere, tú propones y preguntas hasta
    que la propuesta funcional está acordada.
@@ -17,18 +18,21 @@ Paso previo a `/arrancar-ready`. Cada historia de la épica pasa por tres fases:
 
 Las fases 1 y 2 se hacen **una historia cada vez**.
 
-Aquí no se escribe código ni se mueve ninguna tarjeta. El usuario aprueba cada subtarea pasándola a `Ready`.
+Aquí no se escribe código. Al terminar, el usuario revisa las propuestas técnicas y tú dejas en `Ready` solo las
+subtareas que él apruebe expresamente en la sesión.
 
-## 1. Lee la épica
+## 1. Lee las historias
 
-El argumento es el número de la épica en `reinalx/mic-lessoner`. Si no lo hay, pregunta cuál.
+Los argumentos son los números de las historias en `reinalx/mic-lessoner`. Si no hay ninguno, pregunta cuáles.
+Comprueba que cada una está abierta y lleva el label `user-story`; si alguna no lo cumple (p. ej. es una épica o una
+subtarea), díselo al usuario y déjala fuera.
 
 ```bash
-gh api repos/reinalx/mic-lessoner/issues/<épica>/sub_issues \
-  --jq '.[] | select(.state == "open") | {number, title, labels: [.labels[].name]}'
+gh api repos/reinalx/mic-lessoner/issues/<historia> --jq '{number, title, state, labels: [.labels[].name], body}'
 ```
 
-Para cada historia (`user-story`): su cuerpo, sus subtareas (`.../issues/<historia>/sub_issues`), el `Status` de cada
+Para cada historia: su épica (`gh api graphql` → `issue.parent`), sus subtareas
+(`.../issues/<historia>/sub_issues`), el `Status` de cada
 una en el Project, sus dependencias *blocked by* y si ya tiene propuesta funcional o técnica:
 
 ```bash
@@ -40,10 +44,11 @@ gh api repos/<owner>/<repo>/issues/<nº>/comments \
 
 ## 2. Haz el plan
 
-- Entran las historias con subtareas `[Diseño]`, `[BE]` o `[FE]` en `To refinement`. Las que ya tienen propuesta solo se rehacen
+- Entran las historias indicadas con subtareas `[Diseño]`, `[BE]` o `[FE]` en `To refinement`. Las que ya tienen propuesta solo se rehacen
   si el usuario ha comentado cambios después de ella.
-- **Orden**: primero las historias de las que dependen otras (*blocked by*), para que la entrevista y la propuesta
-  de la dependiente puedan apoyarse en lo ya acordado.
+- **Orden**: primero las historias de las que dependen otras de la lista (*blocked by*), para que la entrevista y la
+  propuesta de la dependiente puedan apoyarse en lo ya acordado. Si una historia depende de otra que no está en la
+  lista ni especificada, avisa al usuario: puede añadirla o seguir sabiendo que esa parte quedará por concretar.
 - Como mucho **4 agentes `lessoner-spec-writer` a la vez**.
 
 Presenta el plan en una tabla: orden, historia, subtareas que se especificarán y lo que queda fuera y por qué.
@@ -121,7 +126,7 @@ Lanza el agente de esta historia con la herramienta Agent y pasa a la siguiente 
 
 - `subagent_type`: `lessoner-spec-writer`
 - `run_in_background`: `true`
-- `prompt`: nº y título de la historia, nº de su épica, las subtareas a especificar con su repo, el enlace al
+- `prompt`: nº y título de la historia, nº de su épica (si tiene), las subtareas a especificar con su repo, el enlace al
   comentario `functional-brief`, el enlace al diseño con su página y sus mesas de trabajo (si lo hay) y, si es una
   revisión, qué cambios pidió el usuario.
 
@@ -133,10 +138,28 @@ Cada agente avisa al terminar. Si devuelve **dudas funcionales** (algo que la pr
 cambia el comportamiento), pregúntaselas al usuario en cuanto acabe la entrevista o la pantalla en curso, actualiza el comentario
 `functional-brief` con una versión nueva (la última es la vigente) y relanza el agente de esa historia.
 
-## 7. Cierra
+## 7. Aprobación y `Ready`
 
-Resume en una tabla: historia, enlace a su propuesta funcional, enlace a su diseño, subtareas con el enlace a su propuesta de OpenSpec y
-lo que haya quedado pendiente y por qué.
+Cuando hayan terminado todos los agentes, resume en una tabla: historia, enlace a su propuesta funcional, enlace a su
+diseño, subtareas con el enlace a su propuesta de OpenSpec y lo que haya quedado pendiente y por qué.
 
-Recuerda al usuario el siguiente paso: revisar las propuestas técnicas, comentar si quiere cambios (vuelve a lanzar
-esta skill para esa historia) o pasar a `Ready` las aprobadas, y después pedir `/arrancar-ready`.
+Pide la aprobación con `AskUserQuestion` (`multiSelect`), una opción por historia con propuestas técnicas
+completas: «¿Qué historias apruebas para pasar a Ready?». Lo que no apruebe se queda en `To refinement`: si quiere
+cambios, que los comente en la issue y vuelve a lanzar esta skill con esa historia.
+
+Para cada historia aprobada, mueve sus subtareas `[BE]` y `[FE]` a `Ready` (la `[Diseño]` ya quedó cerrada al aprobar
+el diseño):
+
+```bash
+STATUS=$(gh project field-list 4 --owner reinalx --format json \
+  --jq '.fields[] | select(.name == "Status") | "\(.id) \(.options[] | select(.name == "Ready") | .id)"')
+ITEM=$(gh project item-list 4 --owner reinalx --limit 300 --format json \
+  --jq '.items[] | select(.content.repository == "reinalx/<repo>" and .content.number == <nº>) | .id')
+gh project item-edit --project-id PVT_kwHOCadRs84BmmZ1 --id "$ITEM" \
+  --field-id "${STATUS% *}" --single-select-option-id "${STATUS#* }"
+gh workflow run project-status.yml -R reinalx/<repo> -f issue=<nº>
+```
+
+El `workflow run` hace que la historia siga a sus subtareas en el tablero; no la muevas a mano.
+
+Termina recordando el siguiente paso: pedir `/arrancar-ready` cuando quiera que se implementen.
