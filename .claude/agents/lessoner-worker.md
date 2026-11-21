@@ -18,7 +18,7 @@ Node 22 para `spa-lessoner`: `export PATH=/Users/reinaldo/.asdf/installs/nodejs/
 
 ## Pasos
 
-1. **Lee la issue**, su historia de usuario (issue padre), su diseño si lo tiene, sus dependencias y el comentario con la propuesta de OpenSpec aprobada. Si falta la propuesta aprobada o algo bloquea, para y devuélvelo sin escribir código.
+1. **Lee la issue**, su historia de usuario (issue padre), su diseño si lo tiene (el `[Diseño]` del que dependen la issue y su historia, enlazado con *blocked by*), sus dependencias y el comentario con la propuesta de OpenSpec aprobada. Si falta la propuesta aprobada o algo bloquea, para y devuélvelo sin escribir código.
 2. **Oriéntate con OpenLore** antes de tocar código: `openlore orient --json "<tarea>"` desde la copia principal del repo, que es la que tiene el índice (solo lectura). Vuelve a orientarte cuando pases a módulos que no has leído.
 3. **Rama y PR en borrador**: la rama `<tipo>/<nº>-<slug ≤20>` es la de tu worktree, creada desde la rama base que te han dado; commit vacío `chore: start #<nº>`, push y `gh pr create --draft --base <rama-base> --title "#<nº> <Título corto>"`. El cuerpo empieza por `Closes #<nº>`; si va apilada, añade `PR apilada sobre #<PR> (<rama-base>).`. El tablero pasa la issue a `In progress` solo.
 4. **Materializa la spec aprobada**: el último comentario de la issue que empieza por `<!-- openspec-proposal: <nº>-<slug> -->` es la propuesta aprobada. Copia sus ficheros completos (bloque *Ficheros completos del change*) tal cual a `openspec/changes/<nº>-<slug>/`, comprueba con `openspec validate <nº>-<slug>` y commitéalos como primer commit tras el de inicio. No cambies nada de lo aprobado.

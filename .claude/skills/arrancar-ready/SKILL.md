@@ -26,7 +26,7 @@ Si no hay ninguna en `Ready`, dilo y para.
 
 ## 2. Haz el plan
 
-- **Una issue, un agente.** Las `[BE]` y `[FE]` de una misma historia van en paralelo: dependen del diseño, no entre ellas.
+- **Una issue, un agente.** Las `[BE]` y `[FE]` de una misma historia van en paralelo: dependen del `[Diseño]` de su historia (*blocked by*), no entre ellas.
 - **Dependencias**:
   - Bloqueada por una issue cerrada o por nada → rama base `main`, primera tanda.
   - Bloqueada por otra issue de este lote → va apilada: su rama base es la rama de la dependencia, y se lanza en una tanda posterior, en cuanto exista la PR de la dependencia.

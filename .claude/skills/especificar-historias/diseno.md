@@ -1,7 +1,8 @@
 # Fase de diseño de una historia
 
 Se hace con la propuesta funcional ya acordada y antes de lanzar el `lessoner-spec-writer`: el código depende del
-diseño. Solo para historias con subtarea `[Diseño]` abierta; si no tiene, sáltala.
+diseño. Solo para historias bloqueadas por un `[Diseño]` abierto (issue con el label `design`, enlazada con
+*blocked by*, no como sub-issue); si no tiene, sáltala.
 
 El objetivo es avanzar **de forma incremental y gastando pocos tokens**: una pantalla cada vez, partiendo de lo que ya
 existe, y sin rehacer lo aprobado.
@@ -55,11 +56,11 @@ Si una pantalla introduce un componente que se va a repetir en otras historias, 
 
 ## 3. Publica lo aprobado
 
-1. En la subtarea `[Diseño]`: sustituye «_Enlace de Claude Design pendiente._» por el enlace al canvas, la página
+1. En el `[Diseño]`: sustituye «_Enlace de Claude Design pendiente._» por el enlace al canvas, la página
    `#<nº>` y la lista de mesas de trabajo, y marca los puntos de su definición de hecho que se cumplen
    (`gh api -X PATCH repos/reinalx/mic-lessoner/issues/<nº> -F body=@<fichero>`).
-2. Añade un comentario en la subtarea que empiece por `<!-- design: <nº> -->` con las decisiones de diseño de la
+2. Añade un comentario en el `[Diseño]` que empiece por `<!-- design: <nº> -->` con las decisiones de diseño de la
    iteración (pregunta → respuesta), igual que en la propuesta funcional.
 3. Añade el enlace al diseño en la historia, sin tocar su parte funcional.
-
-No cierres la subtarea `[Diseño]` ni muevas su tarjeta: lo hace el usuario.
+4. Cierra el `[Diseño]` (`gh issue close <nº> -R reinalx/mic-lessoner`): pasa solo a `Done` y desbloquea la historia
+   y sus subtareas. Como no es sub-issue de la historia, no cambia su estado.

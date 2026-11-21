@@ -31,11 +31,13 @@ subtarea), díselo al usuario y déjala fuera.
 gh api repos/reinalx/mic-lessoner/issues/<historia> --jq '{number, title, state, labels: [.labels[].name], body}'
 ```
 
-Para cada historia: su épica (`gh api graphql` → `issue.parent`), sus subtareas
-(`.../issues/<historia>/sub_issues`), el `Status` de cada
-una en el Project, sus dependencias *blocked by* y si ya tiene propuesta funcional o técnica:
+Para cada historia: su épica (`gh api graphql` → `issue.parent`), sus subtareas `[BE]` y `[FE]`
+(`.../issues/<historia>/sub_issues`), sus dependencias *blocked by* (entre ellas su `[Diseño]`, el que lleva el label
+`design`: no es sub-issue), el `Status` de cada una en el Project y si ya tiene propuesta funcional o técnica:
 
 ```bash
+gh api repos/reinalx/mic-lessoner/issues/<historia>/dependencies/blocked_by \
+  --jq '.[] | {number, title, state, design: ([.labels[].name] | index("design") != null)}'
 gh project item-list 4 --owner reinalx --limit 300 --format json \
   --jq '.items[] | select(.content.type == "Issue") | {repo: .content.repository, number: .content.number, status}'
 gh api repos/<owner>/<repo>/issues/<nº>/comments \
@@ -44,7 +46,7 @@ gh api repos/<owner>/<repo>/issues/<nº>/comments \
 
 ## 2. Haz el plan
 
-- Entran las historias indicadas con subtareas `[Diseño]`, `[BE]` o `[FE]` en `To refinement`. Las que ya tienen propuesta solo se rehacen
+- Entran las historias indicadas con su `[Diseño]` abierto o con subtareas `[BE]` o `[FE]` en `To refinement`. Las que ya tienen propuesta solo se rehacen
   si el usuario ha comentado cambios después de ella.
 - **Orden**: primero las historias de las que dependen otras de la lista (*blocked by*), para que la entrevista y la
   propuesta de la dependiente puedan apoyarse en lo ya acordado. Si una historia depende de otra que no está en la
@@ -116,7 +118,7 @@ body=@<fichero>`). La historia sigue siendo solo funcional (ver CONTRIBUTING).
 
 ## 4. Diseño incremental
 
-Con la propuesta funcional publicada, si la historia tiene subtarea `[Diseño]` abierta, lee
+Con la propuesta funcional publicada, si la historia está bloqueada por un `[Diseño]` abierto, lee
 [`diseno.md`](diseno.md) y síguelo: propuesta de pantallas en texto, luego una pantalla cada vez (móvil primero) con
 preguntas de diseño, y al final publicar el enlace y las decisiones. Si no tiene `[Diseño]`, pasa al punto 5.
 
@@ -147,7 +149,7 @@ Pide la aprobación con `AskUserQuestion` (`multiSelect`), una opción por histo
 completas: «¿Qué historias apruebas para pasar a Ready?». Lo que no apruebe se queda en `To refinement`: si quiere
 cambios, que los comente en la issue y vuelve a lanzar esta skill con esa historia.
 
-Para cada historia aprobada, mueve sus subtareas `[BE]` y `[FE]` a `Ready` (la `[Diseño]` ya quedó cerrada al aprobar
+Para cada historia aprobada, mueve sus subtareas `[BE]` y `[FE]` a `Ready` (el `[Diseño]` ya quedó cerrado al aprobar
 el diseño):
 
 ```bash
@@ -160,6 +162,7 @@ gh project item-edit --project-id PVT_kwHOCadRs84BmmZ1 --id "$ITEM" \
 gh workflow run project-status.yml -R reinalx/<repo> -f issue=<nº>
 ```
 
-El `workflow run` hace que la historia siga a sus subtareas en el tablero; no la muevas a mano.
+El `workflow run` hace que la historia siga a sus subtareas en el tablero; no la muevas a mano. El `[Diseño]` no
+cuenta: no es sub-issue de la historia.
 
 Termina recordando el siguiente paso: pedir `/arrancar-ready` cuando quiera que se implementen.
