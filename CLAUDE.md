@@ -34,10 +34,11 @@ Las sesiones que orquestan agentes se abren en esta carpeta: Claude Code solo ca
 
 Dos pasos, cada uno solo cuando el usuario lo pida explícitamente:
 
-1. `/especificar-epica <nº>`: entrevista funcional con el usuario historia a historia (él explica qué quiere, Claude
-   propone y pregunta hasta acordarlo) y diseño incremental en Claude Design, pantalla a pantalla y partiendo de los
-   diseños anteriores; con cada historia acordada y diseñada, un agente `lessoner-spec-writer` propone con OpenSpec
-   sus subtareas y publica cada propuesta en su issue. El usuario aprueba pasándolas a `Ready`.
+1. `/especificar-historias <nº> [<nº>…]`: con las historias de usuario que indique el usuario, entrevista funcional
+   historia a historia (él explica qué quiere, Claude propone y pregunta hasta acordarlo) y diseño incremental en
+   Claude Design, pantalla a pantalla y partiendo de los diseños anteriores; con cada historia acordada y diseñada,
+   un agente `lessoner-spec-writer` propone con OpenSpec sus subtareas y publica cada propuesta en su issue. Al
+   final, Claude pasa a `Ready` las subtareas que el usuario apruebe en la sesión.
 2. `/arrancar-ready`: las issues en `Ready` se reparten entre agentes `lessoner-worker`. Cada uno crea su worktree
    en `<repo>/.claude/worktrees/<rama>`, se orienta con OpenLore y parte de la propuesta aprobada.
 

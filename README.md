@@ -42,7 +42,7 @@ bcrypt de la contraseña y el `ownerId`; no se versiona, y el `ownerId` no debe 
 
 ## Claude Code
 
-Abre aquí las sesiones que coordinan varios repos o lanzan agentes (`/especificar-epica`, `/arrancar-ready`):
+Abre aquí las sesiones que coordinan varios repos o lanzan agentes (`/especificar-historias`, `/arrancar-ready`):
 Claude Code carga las skills y los agentes de `.claude/` solo si la sesión empieza en esta carpeta. Cada repo de
 código conserva su `CLAUDE.md` y el hook que impide mergear o escribir en `main`, así que una sesión abierta
 dentro de un repo sigue protegida, aunque sin las skills comunes.
