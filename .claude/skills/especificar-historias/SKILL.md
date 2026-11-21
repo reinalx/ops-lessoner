@@ -62,12 +62,19 @@ Habla siempre en **lenguaje funcional**: qué ve el usuario, qué puede hacer, q
 endpoints, tablas, componentes ni librerías; si una decisión técnica tiene consecuencias visibles, pregúntala por
 sus consecuencias («¿Se puede usar sin conexión durante la clase?»), no por la tecnología.
 
-### 3.1 Presenta la historia y pregunta qué quiere
+### 3.1 Mira el diseño, presenta la historia y pregunta qué quiere
 
-Resume en pocas líneas la historia (*Como / quiero / para*), sus criterios de aceptación, el diseño si lo tiene y lo
-ya acordado en historias anteriores que le afecte. Después pide al usuario, con una pregunta abierta en texto, que
-explique con sus palabras qué quiere que haga: cómo lo usaría en clase, qué espera ver, qué no debe pasar. **Espera
-su respuesta** antes de proponer nada.
+**Antes de presentar la historia, mira siempre el diseño** en el canvas «Lessoner · Sistema visual» (ver
+[`diseno.md`](diseno.md)): las mesas de trabajo de la historia si ya tiene página y, si no, las de historias
+anteriores que ya dibujan esa pantalla o una parecida, más las piezas de `Componentes.dc.html` que le afecten. Lee
+solo esas mesas, no el canvas entero. Lo que el diseño ya resuelve (qué se ve, textos, estados, acciones) es la base
+de la propuesta: no lo preguntes como si estuviera abierto.
+
+Resume en pocas líneas la historia (*Como / quiero / para*), sus criterios de aceptación, **lo que el diseño ya
+muestra**, con enlaces a esas mesas de trabajo, y lo ya acordado en historias anteriores que le afecte. Después pide
+al usuario, con una pregunta abierta en texto, que explique con sus palabras qué quiere que haga: cómo lo usaría en
+clase, qué espera ver, qué no debe pasar. Centra la pregunta en lo que el diseño no resuelve. **Espera su respuesta**
+antes de proponer nada.
 
 ### 3.2 Propón y pregunta
 
