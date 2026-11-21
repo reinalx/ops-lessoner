@@ -1,0 +1,19 @@
+.claude/skills/especificar-historias/SKILL.md
+  s_65b5d746d5e775::t_4fcbc8961b75c2 65-77
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "48ddce8c83dd72f5f040a2b69bec82a5e839628d",
+  "prompts": {},
+  "sessions": {
+    "s_65b5d746d5e775": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "ec42873f-f002-4891-863c-f42914f5e51b",
+        "model": "unknown"
+      },
+      "human_author": "reinalx <a.reicid345@gmail.com>"
+    }
+  }
+}
