@@ -49,3 +49,7 @@ dentro de un repo sigue protegida, aunque sin las skills comunes.
 
 **OpenLore** indexa cada repo de código por separado. Se instala en cada uno como indica su README y no se
 versiona.
+
+## Licencia
+
+[PolyForm Noncommercial 1.0.0](LICENSE.md): puedes ver, usar, modificar y compartir el código para fines no comerciales. El uso comercial no está permitido.
