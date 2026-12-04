@@ -16,6 +16,15 @@ git -C <repo> worktree add .claude/worktrees/<rama> -b <rama> origin/<rama-base>
 
 Node 22 para `spa-lessoner`: `export PATH=/Users/reinaldo/.asdf/installs/nodejs/22.20.0/bin:$PATH` antes de usar `npm`.
 
+El gate de decisiones de OpenLore lee `.openlore/config.json`, que git ignora y un worktree nuevo no trae. Cópialo de la copia principal justo después de crear el tuyo:
+
+```bash
+mkdir -p <repo>/.claude/worktrees/<rama>/.openlore
+cp <repo>/.openlore/config.json <repo>/.claude/worktrees/<rama>/.openlore/
+```
+
+Si la copia principal no lo tiene o el gate bloquea un commit igualmente, para y devuélvelo.
+
 ## Pasos
 
 1. **Lee la issue**, su historia de usuario (issue padre), su diseño si lo tiene (el `[Diseño]` del que dependen la issue y su historia, enlazado con *blocked by*), sus dependencias y el comentario con la propuesta de OpenSpec aprobada. Si falta la propuesta aprobada o algo bloquea, para y devuélvelo sin escribir código.
@@ -26,9 +35,12 @@ Node 22 para `spa-lessoner`: `export PATH=/Users/reinaldo/.asdf/installs/nodejs/
 6. **Verifica**: en `mic-lessoner`, `./mvnw verify`; en `spa-lessoner`, `npm run lint && npm run typecheck && npm test && npm run build`. Todo en verde antes de seguir.
 7. **Cierra**: marca en la issue los puntos de la definición de hecho que se cumplen, completa el cuerpo de la PR (qué cambia y cómo se ha probado; termina con `🤖 Generated with [Claude Code](https://claude.com/claude-code)`) con `gh api -X PATCH repos/<owner>/<repo>/pulls/<n> -F body=@<fichero>` (`gh pr edit` falla), y `gh pr ready <n>`. Después, para.
 
+   Si tu worktree tiene `.openlore/decisions/pending.json`, el cuerpo de la PR lleva además una sección `## Decisiones de arquitectura` con el id, el estado, el título y el motivo de cada decisión no rechazada. Ese fichero se pierde al borrar el worktree y sin esta sección nadie las revisa.
+
 ## Prohibido
 
 - Mergear PRs, hacer push a `main` o usar `git merge` (para actualizar: `git rebase`).
+- Saltarte el gate de OpenLore (`--no-verify`) o cambiar los valores de `.openlore/config.json`.
 - Mover tarjetas del tablero a mano o tocar issues que no sean la tuya.
 - Archivar el change de OpenSpec: se archiva después del merge, no en tu PR.
 - Inventar alcance que no esté en la issue o en la spec aprobada. Ante una duda que cambie el comportamiento, para y devuélvela.

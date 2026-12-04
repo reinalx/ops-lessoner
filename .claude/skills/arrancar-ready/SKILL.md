@@ -56,4 +56,4 @@ Cuando terminen todos, resume en una tabla:
 - Orden de merge: de abajo arriba en cada stack.
 - Dudas o decisiones que los agentes hayan dejado para el usuario.
 
-Limpia los worktrees de los agentes que hayan terminado con su PR subida (`git -C <repo> worktree remove .claude/worktrees/<rama>`). Después del merge de cada PR, el change de OpenSpec se archiva (`/opsx:archive`) en una tarea aparte; los agentes nunca lo archivan.
+Limpia los worktrees de los agentes que hayan terminado con su PR subida (`git -C <repo> worktree remove .claude/worktrees/<rama>`). Antes, comprueba que cada decisión no rechazada de su `.openlore/decisions/pending.json` figura por su id en el cuerpo de la PR: el borrado se lleva ese fichero sin avisar. Si falta alguna, añádela; si no puedes, conserva el worktree y avisa. Después del merge de cada PR, el change de OpenSpec se archiva (`/opsx:archive`) en una tarea aparte; los agentes nunca lo archivan.
