@@ -1,0 +1,21 @@
+.claude/agents/lessoner-worker.md
+  s_f6c22c5affcfbd::t_35186d27c68c80 17
+.gitignore
+  s_f6c22c5affcfbd::t_a5de447ffd546e 13-15
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "81faede3487df3ed8706e308ff1f8ff59fa7a591",
+  "prompts": {},
+  "sessions": {
+    "s_f6c22c5affcfbd": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "3ffcf7b3-a823-49c1-80cb-e18e7dd9d66d",
+        "model": "unknown"
+      },
+      "human_author": "reinalx <a.reicid345@gmail.com>"
+    }
+  }
+}
