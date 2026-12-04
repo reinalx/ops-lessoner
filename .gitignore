@@ -10,6 +10,9 @@
 .claude/settings.local.json
 .claude/worktrees/
 
+# ---- OpenCode (estado local de sesiones) ----
+.opencode/
+
 # ---- OpenLore (conexión local, con rutas de cada máquina) ----
 .openlore/
 .mcp.json
