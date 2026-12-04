@@ -14,7 +14,7 @@ git -C <repo> fetch origin
 git -C <repo> worktree add .claude/worktrees/<rama> -b <rama> origin/<rama-base>
 ```
 
-Node 22 para `spa-lessoner`: `export PATH=/Users/reinaldo/.asdf/installs/nodejs/22.20.0/bin:$PATH` antes de usar `npm`.
+Node 22 para `spa-lessoner`: `export PATH="$HOME/.asdf/installs/nodejs/22.20.0/bin:$PATH"` antes de usar `npm`.
 
 ## Pasos
 
