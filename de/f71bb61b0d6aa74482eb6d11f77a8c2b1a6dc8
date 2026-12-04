@@ -1,0 +1,21 @@
+LICENSE.md
+  s_f6c22c5affcfbd::t_f8f76d42185baf 1-75
+README.md
+  s_f6c22c5affcfbd::t_a04009cefadba5 52-55
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "def71bb61b0d6aa74482eb6d11f77a8c2b1a6dc8",
+  "prompts": {},
+  "sessions": {
+    "s_f6c22c5affcfbd": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "3ffcf7b3-a823-49c1-80cb-e18e7dd9d66d",
+        "model": "unknown"
+      },
+      "human_author": "reinalx <a.reicid345@gmail.com>"
+    }
+  }
+}
