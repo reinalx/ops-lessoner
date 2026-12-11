@@ -1,0 +1,19 @@
+.claude/skills/especificar-historias/diseno.md
+  s_86f1c53f2079fc::t_3bf11872248419 24-43,50,59-61,73
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "a342a59f00d41b341fd2a2b929a6b38534b91b13",
+  "prompts": {},
+  "sessions": {
+    "s_86f1c53f2079fc": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "582513ef-e38b-4e00-a4fa-149c7d0b6c8f",
+        "model": "unknown"
+      },
+      "human_author": "reinalx <a.reicid345@gmail.com>"
+    }
+  }
+}
