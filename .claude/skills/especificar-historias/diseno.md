@@ -21,13 +21,33 @@ Todo va en el canvas de Claude Design **«Lessoner · Sistema visual»**
 Para editar el canvas, sigue las instrucciones de su tipo que devuelve el `read` del Artifact (léelas una vez por
 sesión, junto con `artifact-type/reference/format.md`). Sin verificar ni volver a leer lo publicado.
 
+## La base visual: el rediseño de la #127
+
+Todo diseño nuevo parte del rediseño de la página **#127 Pulido visual** (mesas `H127-*`) y de sus decisiones (el
+comentario `<!-- design: 127 -->` de `reinalx/mic-lessoner#127`). Las mesas anteriores a la #127 (#9, #13, #48…) y
+`Escritorio.dc.html` tienen botones y navegación antiguos, como la tecla del atajo dentro del botón o la pastilla de
+pendientes.
+
+- **De la #127 sale la base visual**: cabecera, barra inferior, barra lateral de escritorio, botones, tarjetas, avisos y
+  movimiento. Por ejemplo, la barra lateral de `H127-Registros-escritorio` o la cabecera y la navegación de
+  `H127-Registros-movil`.
+- **De una historia anterior** solo sirve el contenido propio de su pantalla (la lista de Etiquetas de la #48, por
+  ejemplo), reconstruido con la base de la #127.
+- Si un diseño posterior a la #127 vuelve a cambiar el sistema, esa página pasa a ser la base: dilo al usuario y
+  actualiza esta sección.
+
+Al dibujar, carga las skills `emil-design-eng` y `design-taste-frontend` y aplica sus principios a la app: un solo
+sistema (un estilo de botón, de tarjeta y de enlace), botones con `:active` a escala 0,97, hover solo con puntero
+fino, popovers que salen de su disparador, curvas *ease-out* y nada de movimiento con `prefers-reduced-motion`. El
+*gate* y los scripts de `design-taste-frontend` son para webs y no se usan aquí.
+
 ## 1. Propuesta de diseño, en texto
 
 Antes de dibujar nada, a partir de la propuesta funcional:
 
 - **Pantallas y estados**: la lista de pantallas o piezas (hoja inferior, diálogo, aviso) en el orden del recorrido,
   con los estados que apliquen (carga, vacío, error, éxito).
-- **Qué se reutiliza** de los componentes base y de historias anteriores, y **qué es nuevo**.
+- **Qué se reutiliza** de la #127, de los componentes base y de historias anteriores, y **qué es nuevo**.
 - **Escritorio**: en qué pantallas cambia la disposición respecto al móvil; las demás no necesitan mesa de escritorio.
 
 Pide confirmación de la lista y del orden con `AskUserQuestion` o en texto. Es barato corregir aquí.
@@ -36,8 +56,9 @@ Pide confirmación de la lista y del orden con `AskUserQuestion` o en texto. Es 
 
 Para cada pantalla de la lista, en orden:
 
-1. **Lee solo lo necesario**: `project/Componentes.dc.html` (una vez por sesión) y la mesa de trabajo más parecida
-   (de la página base o de una historia anterior). No leas el canvas entero.
+1. **Lee solo lo necesario**: `project/Componentes.dc.html` (una vez por sesión), la mesa `H127-*` equivalente (ver
+   «La base visual») y, si hace falta, la mesa de la historia anterior que ya dibuja ese contenido. No leas el canvas
+   entero.
 2. **Dibuja la versión móvil** (390 × 844) reutilizando los componentes y el marcado de esas referencias: colores,
    tipografías, espaciados y radios del sistema, nada inventado. Los estados se dibujan solo donde cambian algo
    visible, como variantes pequeñas junto a la pantalla, no como pantallas completas repetidas.
@@ -49,7 +70,7 @@ Para cada pantalla de la lista, en orden:
 5. **Itera sobre esa mesa de trabajo** cambiando solo lo pedido, hasta que la apruebe. Después, la siguiente.
 
 Al terminar el móvil, dibuja las mesas de escritorio (1280 px, `expand: "fill"`) de las pantallas en las que cambia
-la disposición, partiendo de `Escritorio.dc.html`, con el mismo ciclo.
+la disposición, partiendo de la barra lateral y la zona central de `H127-Registros-escritorio`, con el mismo ciclo.
 
 Si una pantalla introduce un componente que se va a repetir en otras historias, propón al usuario añadirlo a
 `Componentes.dc.html`; solo con su aprobación.
