@@ -41,8 +41,11 @@ Dos pasos, cada uno solo cuando el usuario lo pida explícitamente:
    Claude Design, pantalla a pantalla y partiendo de los diseños anteriores; con cada historia acordada y diseñada,
    un agente `lessoner-spec-writer` propone con OpenSpec sus subtareas y publica cada propuesta en su issue. Al
    final, Claude pasa a `Ready` las subtareas que el usuario apruebe en la sesión.
-2. `/arrancar-ready`: las issues en `Ready` se reparten entre agentes `lessoner-worker`. Cada uno crea su worktree
-   en `<repo>/.claude/worktrees/<rama>`, se orienta con OpenLore y parte de la propuesta aprobada.
+2. `/arrancar-ready`: la sesión que lo lanza (normalmente Opus) orquesta y reparte cada historia con subtareas en
+   `Ready` a un agente `lessoner-worker` (Sonnet), que crea un worktree por subtarea en
+   `<repo>/.claude/worktrees/<rama>`, se orienta con OpenLore y parte de la propuesta aprobada. Cuando termina, el
+   orquestador revisa sus PRs contra la spec, con `ponytail-review` y contra el diseño, hace corregir lo que falle y
+   solo entonces las marca como listas.
 
 Que haya issues en `To refinement` o en `Ready` no es motivo para lanzarlas.
 
