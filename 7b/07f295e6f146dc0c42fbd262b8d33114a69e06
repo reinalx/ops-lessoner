@@ -1,0 +1,19 @@
+.claude/skills/especificar-historias/scripts/ver-mesas.py
+  s_7aae38f4766325::t_38fef365a756cb 53-54,148,150-158,171-172
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "7b07f295e6f146dc0c42fbd262b8d33114a69e06",
+  "prompts": {},
+  "sessions": {
+    "s_7aae38f4766325": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "250381a4-a721-42aa-ada9-58a57ad1fa57",
+        "model": "unknown"
+      },
+      "human_author": "reinalx <a.reicid345@gmail.com>"
+    }
+  }
+}
