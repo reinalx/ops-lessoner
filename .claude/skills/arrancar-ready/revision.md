@@ -15,7 +15,8 @@ rama base** (`gh pr diff <n> -R <owner>/<repo>`) y abre solo el código que haga
 ## 2. Contra la spec
 
 La referencia es la propuesta **aprobada**: el último comentario `<!-- openspec-proposal: … -->` de la issue, no lo que
-diga la PR. Comprueba:
+diga la PR. En una tarea suelta sin propuesta, es el cuerpo de la issue: comprueba su alcance punto por punto. En las
+demás, comprueba:
 
 - Que `openspec/changes/<nº>-<slug>/` coincide con ese comentario, salvo las casillas marcadas de `tasks.md`.
 - Cada requisito y cada escenario de sus specs, uno a uno: dónde se cumple en el código y qué test lo cubre.
@@ -44,8 +45,9 @@ pantalla real con la mesa, las dos **dibujadas**; leer el código no basta.
    romperían la base de datos local del usuario, así que nunca se usan su base de datos `lessoner`, su `.env.local` ni
    los puertos 8080 y 5173:
    - Base de datos: `make db` y `docker exec lessoner_postgres createdb -U lessoner lessoner_review_<nº historia>`.
-   - Backend: el jar del worktree de la `[BE]` (`boot/target/`) o, si la historia no tiene, el de la copia principal.
-     Se arranca con `SERVER_PORT=<puerto libre>`,
+   - Backend: el jar del worktree de la `[BE]` (`boot/target/`) o, si la historia no tiene, uno compilado de
+     `origin/main` en un worktree temporal (`./mvnw verify -DskipTests`): el de la copia principal puede ser antiguo. Se
+     arranca con `SERVER_PORT=<puerto libre>`,
      `DB_URL='jdbc:postgresql://localhost:5432/lessoner_review_<nº historia>?currentSchema=lessoner'`,
      `LESSONER_SECURE_COOKIES=false` y `LESSONER_AUTH_USERNAME`, `LESSONER_AUTH_PASSWORD_HASH` y
      `LESSONER_AUTH_OWNER_ID` de prueba, generados para esta revisión como hace el `Makefile`.
@@ -55,8 +57,8 @@ pantalla real con la mesa, las dos **dibujadas**; leer el código no basta.
    compara: textos literales, orden y presencia de cada elemento, tipografía, color, espaciado, radios, iconos y
    movimiento. En lo que no se distinga a simple vista, compara los estilos calculados con los valores de la mesa.
 4. Anota los estados de la app que no tienen mesa: se informan, no se dan por buenos ni se rediseñan.
-5. Al acabar la revisión de la historia, para lo que has arrancado y borra la base de datos
-   `lessoner_review_<nº historia>` (y solo esa).
+5. Al acabar la revisión de la historia, para lo que has arrancado y borra el worktree temporal y la base de
+   datos `lessoner_review_<nº historia>` (y solo esa).
 
 Si una mesa o un estado no se ha podido comparar, la PR no cumple este punto: dilo.
 
