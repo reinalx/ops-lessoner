@@ -19,7 +19,27 @@ Todo va en el canvas de Claude Design **«Lessoner · Sistema visual»**
   `{"id": "sistema", "name": "Sistema visual"}` como primera página.
 
 Para editar el canvas, sigue las instrucciones de su tipo que devuelve el `read` del Artifact (léelas una vez por
-sesión, junto con `artifact-type/reference/format.md`). Sin verificar ni volver a leer lo publicado.
+sesión, junto con `artifact-type/reference/format.md`). Antes de publicar una mesa, mírala (ver «Mirar las mesas»); lo
+ya publicado no hace falta volver a leerlo.
+
+## Mirar las mesas
+
+Ninguna mesa se publica ni se enseña sin haberla visto dibujada: leer su código no basta. No hace falta sesión en
+claude.ai, porque `scripts/ver-mesas.py` la dibuja en local con el motor del propio canvas y Chrome sin interfaz.
+
+1. Una vez por sesión, guarda con `read_file` (`paths`) `artifact-type/dc-runtime.js` y `project/canvas.json`,
+   conservando esas carpetas. En `project/` van las mesas que edites y, si una es una variante (`dc-import`), también la
+   mesa que importa.
+2. **Primero, en texto**, que apenas gasta: avisa de lo que se sale, lo que se corta, las palabras sueltas, los huecos
+   sin resolver, los ficheros que faltan y el alto de la mesa frente al de su contenido. Corrige y repite:
+
+   ```bash
+   .claude/skills/especificar-historias/scripts/ver-mesas.py <carpeta>/project H149-Elegir-movil H149-ElegirFallo-movil
+   ```
+
+3. **Después, una sola imagen** reducida, solo con las mesas que cambian (hasta 5 móviles o 2 de escritorio), con
+   `--imagen <salida.png>`. Mira lo que el texto no detecta: jerarquía, equilibrio, y textos falsos o que no
+   corresponden a su estado. Usa `--escala 1` solo para un detalle que no se distinga.
 
 ## La base visual: el rediseño de la #127
 
@@ -62,12 +82,13 @@ Para cada pantalla de la lista, en orden:
 2. **Dibuja la versión móvil** (390 × 844) reutilizando los componentes y el marcado de esas referencias: colores,
    tipografías, espaciados y radios del sistema, nada inventado. Los estados se dibujan solo donde cambian algo
    visible, como variantes pequeñas junto a la pantalla, no como pantallas completas repetidas.
-3. **Publica solo esa mesa de trabajo** (y el índice si la añades) y enseña el enlace con dos o tres líneas de lo que
+3. **Mírala** con `scripts/ver-mesas.py` (ver «Mirar las mesas») y corrige lo que falle.
+4. **Publica solo esa mesa de trabajo** (y el índice si la añades) y enseña el enlace con dos o tres líneas de lo que
    has decidido.
-4. **Pregunta lo que cambia la experiencia**: colocación de la acción principal, qué se ve primero, cómo se confirma
+5. **Pregunta lo que cambia la experiencia**: colocación de la acción principal, qué se ve primero, cómo se confirma
    o se deshace algo, textos clave. Con `AskUserQuestion` (como mucho 4 por ronda, la recomendada primera) para lo
    cerrado; el usuario también puede comentar sobre el canvas.
-5. **Itera sobre esa mesa de trabajo** cambiando solo lo pedido, hasta que la apruebe. Después, la siguiente.
+6. **Itera sobre esa mesa de trabajo** cambiando solo lo pedido, hasta que la apruebe. Después, la siguiente.
 
 Al terminar el móvil, dibuja las mesas de escritorio (1280 px, `expand: "fill"`) de las pantallas en las que cambia
 la disposición, partiendo de la barra lateral y la zona central de `H127-Registros-escritorio`, con el mismo ciclo.
