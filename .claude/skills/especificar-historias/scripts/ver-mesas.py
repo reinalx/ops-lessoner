@@ -48,14 +48,28 @@ function palabraSuelta(elemento) {
   return altura(corte + 1, texto.length) > altura(corte - 1, corte) + 4 ? texto.slice(corte + 1) : null;
 }
 
-function revisar(marco) {
+const esperar = (ms) => new Promise((seguir) => setTimeout(seguir, ms));
+
+async function cargarTipografias(documento) {
+  for (let i = 0; i < 20 && !documento.fonts.size; i++) await esperar(200);
+  const enUso = new Set();
+  for (const e of documento.body.querySelectorAll('*')) {
+    const { fontStyle, fontWeight, fontFamily } = documento.defaultView.getComputedStyle(e);
+    if (e.innerText?.trim()) enUso.add(`${fontStyle} ${fontWeight} 16px ${fontFamily}`);
+  }
+  const cargas = await Promise.allSettled([...enUso].map((letra) => documento.fonts.load(letra)));
+  await documento.fonts.ready;
+  return documento.fonts.size > 0 && cargas.every((c) => c.status === 'fulfilled');
+}
+
+async function revisar(marco) {
   const { body } = marco.contentDocument;
+  const conTipografias = await cargarTipografias(marco.contentDocument);
   terminarAnimaciones(marco.contentDocument);
   const avisos = new Set();
   if (!body.innerText.trim()) avisos.add('mesa vacía');
   if (body.innerText.includes('{{')) avisos.add('hueco {{…}} sin resolver');
-  const letras = [...marco.contentDocument.fonts];
-  if (!letras.length || letras.some((l) => l.status === 'error')) avisos.add('sin sus tipografías: los saltos de línea no son fiables');
+  if (!conTipografias) avisos.add('sin sus tipografías: los saltos de línea no son fiables');
   let fin = 0;
   for (const e of body.querySelectorAll('a,button,input,h1,h2,h3,li,p,span')) {
     if (!e.getClientRects().length || e.closest('[aria-hidden=true]')) continue;
@@ -70,9 +84,11 @@ function revisar(marco) {
   return `${marco.dataset.mesa} | alto ${marco.clientHeight}, contenido hasta ${Math.round(fin)} | ${[...avisos].join('; ') || 'ok'}`;
 }
 
-addEventListener('load', () => setTimeout(() => {
-  document.getElementById('informe').textContent = [...document.querySelectorAll('iframe')].map(revisar).join('\n');
-}, 2500));
+addEventListener('load', async () => {
+  await esperar(2500);
+  const informes = await Promise.all([...document.querySelectorAll('iframe')].map(revisar));
+  document.getElementById('informe').textContent = informes.join('\n');
+});
 """
 
 
