@@ -26,7 +26,13 @@ CHROMES = [
 SEPARACION = 20
 
 REVISION = r"""
-const SIN_MOVIMIENTO = '*{animation-duration:0s!important;animation-delay:0s!important;transition:none!important}';
+function terminarAnimaciones(documento) {
+  for (const animacion of documento.getAnimations()) {
+    if (animacion.playState === 'paused') continue;
+    if (animacion.effect.getComputedTiming().endTime === Infinity) animacion.cancel();
+    else animacion.finish();
+  }
+}
 
 function palabraSuelta(elemento) {
   const nodo = elemento.childNodes.length === 1 && elemento.firstChild.nodeType === 3 && elemento.firstChild;
@@ -43,10 +49,8 @@ function palabraSuelta(elemento) {
 }
 
 function revisar(marco) {
-  const { body, head } = marco.contentDocument;
-  const estilo = marco.contentDocument.createElement('style');
-  estilo.textContent = SIN_MOVIMIENTO;
-  head.append(estilo);
+  const { body } = marco.contentDocument;
+  terminarAnimaciones(marco.contentDocument);
   const avisos = new Set();
   if (!body.innerText.trim()) avisos.add('mesa vacía');
   if (body.innerText.includes('{{')) avisos.add('hueco {{…}} sin resolver');
