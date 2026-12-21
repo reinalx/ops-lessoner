@@ -1,0 +1,21 @@
+.claude/agents/lessoner-worker.md
+  s_179688ae9098e1::t_7193a62e55ad7d 33
+.claude/skills/arrancar-ready/revision.md
+  s_179688ae9098e1::t_ae9d352823a929 18-19,48-50,60-61
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "99c20f6a51569f2d590c76bb1c15ef28e9a5bc74",
+  "prompts": {},
+  "sessions": {
+    "s_179688ae9098e1": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "b611c566-dd45-490a-baa0-fcb7845befc6",
+        "model": "unknown"
+      },
+      "human_author": "reinalx <a.reicid345@gmail.com>"
+    }
+  }
+}
