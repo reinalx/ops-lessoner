@@ -50,6 +50,8 @@ function revisar(marco) {
   const avisos = new Set();
   if (!body.innerText.trim()) avisos.add('mesa vacía');
   if (body.innerText.includes('{{')) avisos.add('hueco {{…}} sin resolver');
+  const letras = [...marco.contentDocument.fonts];
+  if (!letras.length || letras.some((l) => l.status === 'error')) avisos.add('sin sus tipografías: los saltos de línea no son fiables');
   let fin = 0;
   for (const e of body.querySelectorAll('a,button,input,h1,h2,h3,li,p,span')) {
     if (!e.getClientRects().length || e.closest('[aria-hidden=true]')) continue;
@@ -143,15 +145,17 @@ def main():
     ancho = sum(b["w"] + SEPARACION for b in mesas.values()) - SEPARACION
     alto = max(b["h"] for b in mesas.values())
 
-    with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as perfil:
-        def abrir(*opciones):
-            orden = [
-                chrome, "--headless=new", f"--user-data-dir={perfil}", "--no-first-run", "--hide-scrollbars",
-                "--virtual-time-budget=20000", f"--window-size={ancho},{alto}", *opciones,
-                f"http://127.0.0.1:{servidor.server_port}/",
-            ]
-            return subprocess.run(orden, capture_output=True, text=True, timeout=120).stdout
+    perfil = tempfile.mkdtemp()
 
+    def abrir(*opciones):
+        orden = [
+            chrome, "--headless=new", f"--user-data-dir={perfil}", "--no-first-run", "--hide-scrollbars",
+            "--virtual-time-budget=20000", f"--window-size={ancho},{alto}", *opciones,
+            f"http://127.0.0.1:{servidor.server_port}/",
+        ]
+        return subprocess.run(orden, capture_output=True, text=True, timeout=120).stdout
+
+    try:
         informe = re.search(r'<pre id="informe"[^>]*>(.+?)</pre>', abrir("--dump-dom"), re.S)
         if not informe:
             sys.exit("Chrome no ha podido dibujar las mesas.")
@@ -164,6 +168,8 @@ def main():
             if not args.imagen.exists():
                 sys.exit("Chrome no ha podido hacer la captura.")
             print(f"Imagen: {args.imagen}")
+    finally:
+        shutil.rmtree(perfil, ignore_errors=True)
 
 
 if __name__ == "__main__":
