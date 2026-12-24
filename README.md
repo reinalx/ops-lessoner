@@ -7,6 +7,8 @@ despliegues.
 - Backlog: [Lessoner Project](https://github.com/users/reinalx/projects/4)
 - Backend: [`mic-lessoner`](https://github.com/reinalx/mic-lessoner) · SPA: [`spa-lessoner`](https://github.com/reinalx/spa-lessoner)
 - Cómo trabajamos: [CONTRIBUTING de mic-lessoner](https://github.com/reinalx/mic-lessoner/blob/main/CONTRIBUTING.md)
+- Cómo se despliega: [en tu propia máquina, con Docker Compose y Tailscale](docs/adr/0001-despliegue-autoalojado.md)
+  (decidido, aún en construcción)
 
 ## Puesta en marcha
 
@@ -22,6 +24,7 @@ independiente con su rama `main`, su CI y sus PRs.
 ```
 lessoner/                ← ops-lessoner
 ├── .claude/             ← skills, agentes, comandos /opsx y hook de la troncal
+├── docs/adr/            ← decisiones de arquitectura
 ├── scripts/
 ├── mic-lessoner/        ← clonado e ignorado
 └── spa-lessoner/        ← clonado e ignorado
