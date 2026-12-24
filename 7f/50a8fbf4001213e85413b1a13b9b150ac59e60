@@ -1,0 +1,21 @@
+README.md
+  s_38a5d7fdf1d545::t_6f9d46a1edc3e4 10-11,27
+docs/adr/0001-despliegue-autoalojado.md
+  s_38a5d7fdf1d545::t_b7408a53432387 1-92
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "7f50a8fbf4001213e85413b1a13b9b150ac59e60",
+  "prompts": {},
+  "sessions": {
+    "s_38a5d7fdf1d545": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "9424ecfc-6cc8-45f8-80c8-63667efec34f",
+        "model": "unknown"
+      },
+      "human_author": "reinalx <a.reicid345@gmail.com>"
+    }
+  }
+}
